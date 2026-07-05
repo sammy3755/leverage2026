@@ -1,0 +1,676 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>LEVERAGE 2026 — Eagles Praise Party</title>
+<meta name="description" content="LEVERAGE 2026: Learn. Connect. Worship. Grow. Sunday, 19 July 2026 — hosted by The LoveChannels Christian Centre." />
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&family=Bebas+Neue&display=swap" rel="stylesheet">
+
+<script src="https://cdn.tailwindcss.com"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
+<script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
+
+<style>
+  :root{
+    --red:#E63946;
+    --navy:#1D3557;
+    --cyan:#00E5FF;
+    --bg:#05070E;
+    --bg2:#0A0F1E;
+    --glass: rgba(255,255,255,0.06);
+    --glass-border: rgba(255,255,255,0.14);
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--bg);
+    color:#EAF0FF;
+    font-family:'Inter',sans-serif;
+    overflow-x:hidden;
+    -webkit-font-smoothing:antialiased;
+  }
+  .font-display{font-family:'Space Grotesk',sans-serif;}
+  .font-shout{font-family:'Bebas Neue',sans-serif; letter-spacing:0.04em;}
+
+  ::selection{background:var(--red); color:white;}
+
+  /* scrollbar */
+  ::-webkit-scrollbar{width:8px;}
+  ::-webkit-scrollbar-track{background:var(--bg);}
+  ::-webkit-scrollbar-thumb{background:linear-gradient(var(--red),var(--cyan)); border-radius:4px;}
+
+  .noise{
+    position:fixed; inset:0; pointer-events:none; z-index:2; opacity:0.035; mix-blend-mode:overlay;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+
+  .glass{
+    background:var(--glass);
+    border:1px solid var(--glass-border);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+  }
+
+  .glow-red{ box-shadow:0 0 60px -10px rgba(230,57,70,0.55); }
+  .glow-cyan{ box-shadow:0 0 60px -10px rgba(0,229,255,0.45); }
+
+  .grad-text{
+    background:linear-gradient(90deg, #fff 0%, var(--cyan) 50%, var(--red) 100%);
+    -webkit-background-clip:text; background-clip:text; color:transparent;
+  }
+
+  .btn-magnetic{
+    position:relative; overflow:hidden; transition: transform .25s ease, box-shadow .25s ease;
+  }
+  .btn-magnetic:active{ transform:scale(0.96); }
+
+  .eyebrow{
+    font-family:'Space Grotesk',sans-serif;
+    font-size:0.72rem; letter-spacing:0.35em; text-transform:uppercase; color:var(--cyan);
+    display:flex; align-items:center; gap:10px;
+  }
+  .eyebrow::before{content:''; width:26px; height:1px; background:linear-gradient(90deg, var(--cyan), transparent);}
+
+  section{ position:relative; z-index:3; }
+
+  /* Floating animation */
+  @keyframes floaty{ 0%,100%{transform:translateY(0px) rotate(0deg);} 50%{transform:translateY(-16px) rotate(1deg);} }
+  .floaty{ animation:floaty 6s ease-in-out infinite; }
+  .floaty-slow{ animation:floaty 9s ease-in-out infinite; }
+  .floaty-rev{ animation:floaty 7s ease-in-out infinite reverse; }
+
+  /* Card tilt on hover */
+  .tilt-card{ transition: transform .4s cubic-bezier(.2,.8,.2,1), box-shadow .4s ease; transform-style:preserve-3d; }
+  .tilt-card:hover{ transform: perspective(800px) rotateX(4deg) rotateY(-4deg) translateY(-6px); }
+
+  /* Marquee */
+  .marquee-track{ display:flex; width:max-content; animation:marquee 28s linear infinite; }
+  @keyframes marquee{ from{transform:translateX(0);} to{transform:translateX(-50%);} }
+  .marquee-track-rev{ animation-direction:reverse; }
+
+  /* Countdown flip */
+  .count-box{
+    font-family:'Space Grotesk',sans-serif; font-weight:700; font-variant-numeric: tabular-nums;
+  }
+
+  /* Accordion */
+  .faq-item[open] summary .chev{ transform:rotate(180deg); }
+  summary::-webkit-details-marker{ display:none; }
+  summary{ cursor:pointer; list-style:none; }
+
+  .reveal{ opacity:0; transform:translateY(40px); }
+
+  #cursor-dot{
+    position:fixed; top:0; left:0; width:10px; height:10px; border-radius:50%;
+    background:var(--cyan); pointer-events:none; z-index:9999; mix-blend-mode:difference;
+    transform:translate(-50%,-50%); transition: width .2s, height .2s;
+  }
+
+  .section-pad{ padding-top:clamp(72px,10vw,140px); padding-bottom:clamp(72px,10vw,140px); }
+
+  /* image stack */
+  .stack-wrap{ position:relative; height:340px; }
+  .stack-item{
+    position:absolute; inset:0; border-radius:20px; overflow:hidden; transition: all .5s cubic-bezier(.2,.8,.2,1);
+    border:1px solid var(--glass-border);
+  }
+
+  .swiper-pagination-bullet{ background:var(--cyan) !important; opacity:0.4; }
+  .swiper-pagination-bullet-active{ opacity:1 !important; background:var(--red) !important; }
+
+  @media (prefers-reduced-motion: reduce){
+    *{ animation-duration:0.001ms !important; animation-iteration-count:1 !important; transition-duration:0.001ms !important; }
+  }
+
+  .modal-overlay{ backdrop-filter: blur(10px); background:rgba(3,5,12,0.75); }
+
+  input[type=checkbox]{ accent-color: var(--red); }
+</style>
+</head>
+<body class="antialiased">
+
+<div class="noise"></div>
+<div id="cursor-dot" class="hidden md:block"></div>
+
+<!-- ambient canvas particles -->
+<canvas id="bg-canvas" class="fixed inset-0 z-0" style="width:100%;height:100%;"></canvas>
+<div class="fixed inset-0 z-[1] pointer-events-none" style="background:radial-gradient(ellipse 60% 50% at 50% -10%, rgba(0,229,255,0.16), transparent 60%), radial-gradient(ellipse 60% 40% at 90% 110%, rgba(230,57,70,0.16), transparent 60%);"></div>
+
+<!-- NAV -->
+<nav class="fixed top-0 inset-x-0 z-50">
+  <div class="max-w-7xl mx-auto flex items-center justify-between px-5 md:px-8 py-4 mt-3">
+    <div class="glass rounded-full px-5 py-2.5 flex items-center gap-2">
+      <span class="w-2 h-2 rounded-full" style="background:var(--red)"></span>
+      <span class="font-display font-bold tracking-widest text-sm">LEVERAGE</span>
+    </div>
+    <div class="hidden md:flex glass rounded-full px-2 py-2 gap-1 text-sm">
+      <a href="#about" class="px-4 py-2 rounded-full hover:bg-white/10 transition">About</a>
+      <a href="#activities" class="px-4 py-2 rounded-full hover:bg-white/10 transition">Activities</a>
+      <a href="#skills" class="px-4 py-2 rounded-full hover:bg-white/10 transition">Skills</a>
+      <a href="#schedule" class="px-4 py-2 rounded-full hover:bg-white/10 transition">Schedule</a>
+      <a href="#faq" class="px-4 py-2 rounded-full hover:bg-white/10 transition">FAQ</a>
+    </div>
+    <button onclick="openRegister()" class="btn-magnetic glass rounded-full px-5 py-2.5 text-sm font-medium glow-cyan hover:glow-red">
+      Register
+    </button>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="relative min-h-screen flex items-center justify-center px-5 overflow-hidden">
+  <div class="max-w-5xl mx-auto text-center pt-24 pb-16">
+    <div class="reveal flex justify-center mb-7" data-r="1">
+      <span class="eyebrow">Sunday · 19 July 2026 · 5:30 PM</span>
+    </div>
+
+    <h1 class="reveal font-display font-bold leading-[0.92] tracking-tight" data-r="2" style="font-size:clamp(3.2rem,11vw,9rem);">
+      <span class="block">LEVERAGE</span>
+      <span class="block grad-text">2026</span>
+    </h1>
+
+    <p class="reveal font-shout text-2xl md:text-3xl mt-6 tracking-wide" data-r="3" style="color:var(--cyan)">
+      EAGLES PRAISE PARTY
+    </p>
+
+    <p class="reveal mt-6 text-lg md:text-xl text-white/70 font-medium" data-r="4">
+      Learn. &nbsp;Connect. &nbsp;Worship. &nbsp;Grow.
+    </p>
+
+    <div class="reveal mt-10 flex flex-col sm:flex-row gap-4 justify-center items-center" data-r="5">
+      <button onclick="openRegister()" class="btn-magnetic rounded-full px-8 py-4 font-semibold text-white glow-red" style="background:linear-gradient(90deg,var(--red),#ff5c66)">
+        Register Now
+      </button>
+      <a href="#activities" class="btn-magnetic glass rounded-full px-8 py-4 font-semibold hover:glow-cyan">
+        Watch Highlights
+      </a>
+    </div>
+
+    <!-- mini countdown -->
+    <div class="reveal mt-14 glass rounded-2xl inline-flex gap-4 md:gap-6 px-6 py-4" data-r="6" id="hero-countdown">
+      <div class="text-center"><div class="count-box text-2xl md:text-3xl" data-unit="d">00</div><div class="text-[10px] uppercase tracking-widest text-white/50 mt-1">Days</div></div>
+      <div class="text-white/20 text-2xl">:</div>
+      <div class="text-center"><div class="count-box text-2xl md:text-3xl" data-unit="h">00</div><div class="text-[10px] uppercase tracking-widest text-white/50 mt-1">Hrs</div></div>
+      <div class="text-white/20 text-2xl">:</div>
+      <div class="text-center"><div class="count-box text-2xl md:text-3xl" data-unit="m">00</div><div class="text-[10px] uppercase tracking-widest text-white/50 mt-1">Min</div></div>
+      <div class="text-white/20 text-2xl">:</div>
+      <div class="text-center"><div class="count-box text-2xl md:text-3xl" data-unit="s">00</div><div class="text-[10px] uppercase tracking-widest text-white/50 mt-1">Sec</div></div>
+    </div>
+  </div>
+
+  <!-- floating glass shards -->
+  <div class="floaty absolute top-[18%] left-[7%] w-20 h-20 rounded-2xl glass hidden md:block"></div>
+  <div class="floaty-rev absolute top-[65%] left-[12%] w-14 h-14 rounded-full glass hidden md:block"></div>
+  <div class="floaty-slow absolute top-[22%] right-[8%] w-24 h-24 rounded-3xl glass hidden md:block"></div>
+  <div class="floaty absolute bottom-[10%] right-[14%] w-16 h-16 rounded-2xl glass hidden md:block"></div>
+
+  <div class="absolute bottom-8 left-1/2 -translate-x-1/2 text-white/40 text-xs tracking-widest flex flex-col items-center gap-2">
+    <span>SCROLL</span>
+    <div class="w-px h-8 bg-gradient-to-b from-white/50 to-transparent"></div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about" class="section-pad px-5">
+  <div class="max-w-6xl mx-auto">
+    <div class="reveal text-center mb-16" data-r="1">
+      <span class="eyebrow justify-center">What is Leverage</span>
+      <h2 class="font-display font-bold mt-4" style="font-size:clamp(2.2rem,5vw,3.6rem);">
+        A weekend built to <span class="grad-text">lift you higher.</span>
+      </h2>
+      <p class="text-white/60 max-w-2xl mx-auto mt-5">
+        Leverage brings faith, real-world skill and community into one room — an afternoon of worship,
+        practical training, and connection for young people ready to rise.
+      </p>
+    </div>
+
+    <div class="grid md:grid-cols-3 gap-6">
+      <div class="tilt-card floaty glass rounded-3xl p-8" style="animation-delay:0s">
+        <div class="w-12 h-12 rounded-xl mb-6 flex items-center justify-center" style="background:linear-gradient(135deg,var(--red),#ff8a8f)">🔥</div>
+        <h3 class="font-display font-semibold text-xl mb-2">Faith</h3>
+        <p class="text-white/60 text-sm leading-relaxed">A full praise party and worship experience that centers everything on encountering God.</p>
+      </div>
+      <div class="tilt-card floaty-slow glass rounded-3xl p-8">
+        <div class="w-12 h-12 rounded-xl mb-6 flex items-center justify-center" style="background:linear-gradient(135deg,var(--cyan),#7df9ff)">⚡</div>
+        <h3 class="font-display font-semibold text-xl mb-2">Skills</h3>
+        <p class="text-white/60 text-sm leading-relaxed">Hands-on training in AI, tech, and creative trades — skills you can actually earn from.</p>
+      </div>
+      <div class="tilt-card floaty-rev glass rounded-3xl p-8">
+        <div class="w-12 h-12 rounded-xl mb-6 flex items-center justify-center" style="background:linear-gradient(135deg,var(--navy),#4a6fa5)">🤝</div>
+        <h3 class="font-display font-semibold text-xl mb-2">Community</h3>
+        <p class="text-white/60 text-sm leading-relaxed">Games, dance, networking and friendships that carry on long after the party ends.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ACTIVITIES - infinite marquee + 3D coverflow -->
+<section id="activities" class="section-pad px-5 overflow-hidden">
+  <div class="max-w-6xl mx-auto mb-14 text-center">
+    <span class="eyebrow justify-center">Activities</span>
+    <h2 class="font-display font-bold mt-4" style="font-size:clamp(2.2rem,5vw,3.6rem);">Something for everyone.</h2>
+  </div>
+
+  <!-- marquee -->
+  <div class="relative mb-16">
+    <div class="marquee-track gap-4 mb-4">
+      <div class="marquee-inner flex gap-4"></div>
+      <div class="marquee-inner flex gap-4"></div>
+    </div>
+  </div>
+
+  <!-- 3D coverflow -->
+  <div class="max-w-6xl mx-auto">
+    <div class="swiper coverflowSwiper">
+      <div class="swiper-wrapper" id="coverflow-wrapper"></div>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills" class="section-pad px-5">
+  <div class="max-w-6xl mx-auto">
+    <div class="text-center mb-14">
+      <span class="eyebrow justify-center">Skill Acquisition Track</span>
+      <h2 class="font-display font-bold mt-4" style="font-size:clamp(2.2rem,5vw,3.6rem);">Learn a skill you can monetize.</h2>
+      <p class="text-white/60 max-w-2xl mx-auto mt-5">Pick a track on registration — beginner-friendly, no experience required.</p>
+    </div>
+    <div id="skills-grid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-4"></div>
+  </div>
+</section>
+
+<!-- GALLERY -->
+<section id="gallery" class="section-pad px-5">
+  <div class="max-w-6xl mx-auto">
+    <div class="text-center mb-14">
+      <span class="eyebrow justify-center">Gallery</span>
+      <h2 class="font-display font-bold mt-4" style="font-size:clamp(2.2rem,5vw,3.6rem);">Moments from past editions.</h2>
+    </div>
+    <div class="stack-wrap max-w-md mx-auto" id="stack-gallery"></div>
+    <p class="text-center text-white/40 text-sm mt-6">Hover to spread the stack</p>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="section-pad px-5">
+  <div class="max-w-4xl mx-auto text-center mb-14">
+    <span class="eyebrow justify-center">Testimonials</span>
+    <h2 class="font-display font-bold mt-4" style="font-size:clamp(2.2rem,5vw,3.6rem);">What past attendees say.</h2>
+  </div>
+  <div class="max-w-md mx-auto">
+    <div class="swiper testimonialSwiper">
+      <div class="swiper-wrapper" id="testimonial-wrapper"></div>
+    </div>
+  </div>
+</section>
+
+<!-- SPONSOR MARQUEE -->
+<section class="py-14 px-5 border-y" style="border-color:var(--glass-border)">
+  <p class="text-center text-white/40 text-xs uppercase tracking-widest mb-8">In partnership with</p>
+  <div class="overflow-hidden">
+    <div class="marquee-track marquee-track-rev items-center gap-16 opacity-60" id="sponsor-marquee"></div>
+  </div>
+</section>
+
+<!-- SCHEDULE -->
+<section id="schedule" class="section-pad px-5">
+  <div class="max-w-3xl mx-auto">
+    <div class="text-center mb-16">
+      <span class="eyebrow justify-center">Schedule</span>
+      <h2 class="font-display font-bold mt-4" style="font-size:clamp(2.2rem,5vw,3.6rem);">Sunday, 19 July.</h2>
+    </div>
+    <div class="relative pl-8 space-y-10" id="timeline" style="border-left:1px solid var(--glass-border)">
+    </div>
+  </div>
+</section>
+
+<!-- COUNTDOWN BIG -->
+<section class="section-pad px-5 text-center">
+  <div class="max-w-4xl mx-auto glass rounded-[2rem] p-10 md:p-16 glow-cyan">
+    <span class="eyebrow justify-center">Countdown to Leverage</span>
+    <div class="flex justify-center gap-4 md:gap-10 mt-8" id="big-countdown">
+      <div class="text-center"><div class="count-box grad-text" style="font-size:clamp(2.5rem,7vw,5rem)" data-unit="d">00</div><div class="text-xs uppercase tracking-widest text-white/50 mt-2">Days</div></div>
+      <div class="text-center"><div class="count-box grad-text" style="font-size:clamp(2.5rem,7vw,5rem)" data-unit="h">00</div><div class="text-xs uppercase tracking-widest text-white/50 mt-2">Hours</div></div>
+      <div class="text-center"><div class="count-box grad-text" style="font-size:clamp(2.5rem,7vw,5rem)" data-unit="m">00</div><div class="text-xs uppercase tracking-widest text-white/50 mt-2">Minutes</div></div>
+      <div class="text-center"><div class="count-box grad-text" style="font-size:clamp(2.5rem,7vw,5rem)" data-unit="s">00</div><div class="text-xs uppercase tracking-widest text-white/50 mt-2">Seconds</div></div>
+    </div>
+    <button onclick="openRegister()" class="btn-magnetic mt-10 rounded-full px-8 py-4 font-semibold text-white glow-red" style="background:linear-gradient(90deg,var(--red),#ff5c66)">
+      Secure Your Spot
+    </button>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section id="faq" class="section-pad px-5">
+  <div class="max-w-2xl mx-auto">
+    <div class="text-center mb-14">
+      <span class="eyebrow justify-center">FAQ</span>
+      <h2 class="font-display font-bold mt-4" style="font-size:clamp(2.2rem,5vw,3.6rem);">Questions? Answered.</h2>
+    </div>
+    <div class="space-y-3" id="faq-list"></div>
+  </div>
+</section>
+
+<!-- REGISTER -->
+<section id="register" class="section-pad px-5">
+  <div class="max-w-xl mx-auto glass rounded-[2rem] p-8 md:p-12 text-center glow-red">
+    <span class="eyebrow justify-center">Last step</span>
+    <h2 class="font-display font-bold mt-4 mb-4" style="font-size:clamp(1.8rem,4vw,2.6rem);">Reserve your seat.</h2>
+    <p class="text-white/60 mb-8">
+      Registration takes less than two minutes. You'll receive the venue address after you register.
+    </p>
+    <button onclick="openRegister()" class="btn-magnetic w-full sm:w-auto rounded-full px-10 py-4 font-semibold text-white glow-red" style="background:linear-gradient(90deg,var(--red),#ff5c66)">
+      Register Now
+    </button>
+    <p class="text-white/30 text-xs mt-6">Opens the official Leverage 2026 registration form.</p>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="px-5 pb-10 pt-16 border-t" style="border-color:var(--glass-border)">
+  <div class="max-w-6xl mx-auto flex flex-col md:flex-row justify-between items-center gap-6">
+    <div>
+      <div class="font-display font-bold tracking-widest">LEVERAGE</div>
+      <p class="text-white/40 text-sm mt-1">Hosted by The LoveChannels Christian Centre</p>
+    </div>
+    <div class="flex gap-3 text-sm">
+      <a href="https://instagram.com/eagles.tlcc" target="_blank" class="glass rounded-full px-4 py-2 hover:glow-cyan transition">Instagram · @eagles.tlcc</a>
+      <a href="https://facebook.com/TheLoveChannelsChristianCentre" target="_blank" class="glass rounded-full px-4 py-2 hover:glow-cyan transition">Facebook</a>
+    </div>
+  </div>
+  <p class="text-center text-white/25 text-xs mt-10">© 2026 The LoveChannels Christian Centre. All rights reserved.</p>
+</footer>
+
+<!-- REGISTER MODAL -->
+<div id="register-modal" class="fixed inset-0 z-[100] hidden items-center justify-center px-4 modal-overlay">
+  <div class="glass rounded-3xl w-full max-w-lg max-h-[88vh] overflow-y-auto relative glow-cyan">
+    <button onclick="closeRegister()" class="absolute top-4 right-4 w-9 h-9 rounded-full glass flex items-center justify-center text-white/70 hover:text-white z-10">✕</button>
+    <div class="p-6 md:p-8">
+      <span class="eyebrow">Register</span>
+      <h3 class="font-display font-bold text-2xl mt-3 mb-2">Join Leverage 2026</h3>
+      <p class="text-white/60 text-sm mb-5">
+        The form below is embedded from Google Forms. Replace <code class="text-white/80">YOUR_GOOGLE_FORM_EMBED_URL</code>
+        in the code with your real form link.
+      </p>
+      <div class="rounded-2xl overflow-hidden border" style="border-color:var(--glass-border)">
+        <iframe id="gform-iframe"
+          src="https://docs.google.com/forms/d/e/YOUR_GOOGLE_FORM_EMBED_URL/viewform?embedded=true"
+          width="100%" height="560" style="border:0; background:white;" frameborder="0">
+          Loading form…
+        </iframe>
+      </div>
+      <p class="text-white/40 text-xs mt-4">
+        Trouble with the embed?
+        <a href="https://docs.google.com/forms/d/e/YOUR_GOOGLE_FORM_EMBED_URL/viewform" target="_blank" class="underline hover:text-white">Open the form in a new tab</a>.
+      </p>
+      <button onclick="simulateSubmit()" class="mt-5 w-full rounded-full py-3 text-sm text-white/50 hover:text-white glass">
+        (Preview) Show Thank You screen
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- THANK YOU MODAL -->
+<div id="thankyou-modal" class="fixed inset-0 z-[110] hidden items-center justify-center px-4 modal-overlay">
+  <div class="glass rounded-3xl w-full max-w-md text-center p-8 md:p-10 glow-red relative">
+    <button onclick="closeThankYou()" class="absolute top-4 right-4 w-9 h-9 rounded-full glass flex items-center justify-center text-white/70 hover:text-white">✕</button>
+    <div class="text-5xl mb-4">🦅</div>
+    <h3 class="font-display font-bold text-2xl mb-2">You're in!</h3>
+    <p class="text-white/60 mb-6">Welcome to Leverage 2026. Keep an eye on your email — venue details are on the way.</p>
+    <div class="flex flex-col gap-3">
+      <a href="https://instagram.com/eagles.tlcc" target="_blank" class="glass rounded-full py-3 hover:glow-cyan transition text-sm">Follow @eagles.tlcc on Instagram</a>
+      <a href="https://facebook.com/TheLoveChannelsChristianCentre" target="_blank" class="glass rounded-full py-3 hover:glow-cyan transition text-sm">Follow on Facebook</a>
+      <a href="#" id="whatsapp-link" target="_blank" class="rounded-full py-3 text-sm font-medium text-white" style="background:linear-gradient(90deg,#25D366,#1EBE5D)">Join WhatsApp Community</a>
+      <button onclick="shareLeverage()" class="rounded-full py-3 text-sm font-medium text-white" style="background:linear-gradient(90deg,var(--red),#ff5c66)">Share Leverage with Friends</button>
+      <button onclick="closeThankYou()" class="text-white/50 text-sm mt-2 hover:text-white">Return to homepage</button>
+    </div>
+  </div>
+</div>
+
+<script>
+/* ================= DATA ================= */
+const activities = [
+  {t:"Praise Party", e:"🔥"}, {t:"Dance Battles", e:"💃"}, {t:"Games", e:"🎮"},
+  {t:"Music", e:"🎤"}, {t:"Drama", e:"🎭"}, {t:"Competitions", e:"🏆"},
+  {t:"Networking", e:"🤝"}, {t:"Skill Acquisition", e:"🛠️"}, {t:"Community Service", e:"❤️"},
+  {t:"Impact Sessions", e:"🌱"}, {t:"AI Demonstrations", e:"🤖"}, {t:"Digital Skills", e:"💻"}
+];
+
+const skills = [
+  "AI Skills","Web Development","App Development","Data Analysis","Data Science",
+  "Digital Marketing","Content Creation","Video Editing","Graphic Design",
+  "Sewing","Soap Making","Shoe Making","Catering","Makeup"
+];
+
+const testimonials = [
+  {n:"Chidera", r:"Leverage 2025 attendee", q:"Best youth event I've been to. I left with a skill AND my spirit renewed."},
+  {n:"Emeka", r:"Skill track graduate", q:"I learned video editing here and now I do it for clients. Leverage changed my direction."},
+  {n:"Praise", r:"First timer", q:"The worship session alone was worth the trip. Then the games and networking were a bonus."},
+  {n:"Amaka", r:"Volunteer", q:"Serving at Leverage taught me more about leadership than a full semester did."}
+];
+
+const schedule = [
+  {time:"5:30 PM", title:"Doors Open & Welcome", desc:"Registration check-in, seating, and pre-show music."},
+  {time:"5:45 PM", title:"Eagles Praise Party", desc:"High-energy worship to open the night."},
+  {time:"6:30 PM", title:"Skill Acquisition Showcase", desc:"Live demos across AI, tech, and creative tracks."},
+  {time:"7:15 PM", title:"Games, Dance & Competitions", desc:"Interactive activities and prizes."},
+  {time:"8:00 PM", title:"Impact Session", desc:"A short, honest word for where you are right now."},
+  {time:"8:30 PM", title:"Community & Networking", desc:"Connect, take photos, sign up for skill tracks."}
+];
+
+const faqs = [
+  {q:"Where is the venue?", a:"The venue is shared with registered attendees only. Register above and you'll receive the address by email/WhatsApp."},
+  {q:"Is Leverage free to attend?", a:"Yes, entry to the Eagles Praise Party is free. Some skill acquisition tracks may have optional materials."},
+  {q:"Do I need experience for the skill tracks?", a:"No. All tracks are beginner-friendly — just bring curiosity."},
+  {q:"Can I volunteer?", a:"Yes! There's a volunteering question on the registration form — tick it and our team will reach out."},
+  {q:"What should I wear?", a:"Come as you are. It's a party, not a formal event — dress comfortably."}
+];
+
+const sponsors = ["ALTRANEX","TLCC MEDIA","EAGLES YOUTH","LOVECHANNELS","IMPACT HUB"];
+
+/* ================= BUILD DOM ================= */
+function el(html){ const d=document.createElement('div'); d.innerHTML=html.trim(); return d.firstChild; }
+
+// marquee activities
+const marqueeItems = activities.map(a=>`
+  <div class="glass rounded-2xl px-6 py-4 flex items-center gap-3 shrink-0">
+    <span class="text-2xl">${a.e}</span><span class="font-medium whitespace-nowrap">${a.t}</span>
+  </div>`).join('');
+document.querySelectorAll('.marquee-inner').forEach(n=> n.innerHTML = marqueeItems);
+
+// coverflow
+const coverflowWrap = document.getElementById('coverflow-wrapper');
+activities.forEach(a=>{
+  coverflowWrap.appendChild(el(`
+    <div class="swiper-slide" style="width:260px;height:320px;">
+      <div class="glass rounded-3xl w-full h-full flex flex-col items-center justify-center gap-4 glow-cyan">
+        <span class="text-5xl">${a.e}</span>
+        <span class="font-display font-semibold text-lg">${a.t}</span>
+      </div>
+    </div>`));
+});
+new Swiper('.coverflowSwiper', {
+  effect:'coverflow', grabCursor:true, centeredSlides:true, loop:true,
+  slidesPerView:'auto', coverflowEffect:{rotate:35,stretch:0,depth:120,modifier:1,slideShadows:false},
+  autoplay:{delay:2200, disableOnInteraction:false},
+});
+
+// skills grid
+const skillsGrid = document.getElementById('skills-grid');
+skills.forEach((s,i)=>{
+  skillsGrid.appendChild(el(`
+    <div class="tilt-card glass rounded-2xl p-5 text-center" style="animation:floaty ${6+ (i%4)}s ease-in-out infinite; animation-delay:${i*0.15}s">
+      <div class="text-2xl mb-2">✦</div>
+      <div class="text-sm font-medium">${s}</div>
+    </div>`));
+});
+
+// stack gallery (using colored placeholders since no real photos)
+const stack = document.getElementById('stack-gallery');
+const stackColors = ['linear-gradient(135deg,var(--red),#7a1620)','linear-gradient(135deg,var(--navy),#0b1830)','linear-gradient(135deg,var(--cyan),#036476)','linear-gradient(135deg,#7a1620,var(--navy))'];
+stackColors.forEach((c,i)=>{
+  stack.appendChild(el(`<div class="stack-item flex items-center justify-center text-white/70 font-display" style="background:${c}; transform:translateY(${i*10}px) rotate(${(i-1.5)*3}deg); z-index:${10-i}">Photo ${i+1}</div>`));
+});
+stack.addEventListener('mouseenter', ()=>{
+  stack.querySelectorAll('.stack-item').forEach((it,i)=>{ it.style.transform = `translate(${(i-1.5)*70}px, ${(i-1.5)*10}px) rotate(${(i-1.5)*8}deg)`; });
+});
+stack.addEventListener('mouseleave', ()=>{
+  stack.querySelectorAll('.stack-item').forEach((it,i)=>{ it.style.transform = `translateY(${i*10}px) rotate(${(i-1.5)*3}deg)`; });
+});
+
+// testimonials
+const testWrap = document.getElementById('testimonial-wrapper');
+testimonials.forEach(t=>{
+  testWrap.appendChild(el(`
+    <div class="swiper-slide">
+      <div class="glass rounded-3xl p-8 glow-cyan">
+        <div class="text-4xl mb-4">❝</div>
+        <p class="text-white/80 leading-relaxed mb-6">${t.q}</p>
+        <div class="font-display font-semibold">${t.n}</div>
+        <div class="text-white/40 text-xs">${t.r}</div>
+      </div>
+    </div>`));
+});
+new Swiper('.testimonialSwiper', { effect:'cards', grabCursor:true, loop:true, autoplay:{delay:3200, disableOnInteraction:false} });
+
+// sponsors marquee
+const sponsorHtml = sponsors.map(s=>`<span class="font-display font-bold text-xl md:text-2xl tracking-widest shrink-0">${s}</span>`).join('');
+document.getElementById('sponsor-marquee').innerHTML = sponsorHtml + sponsorHtml;
+
+// timeline
+const timeline = document.getElementById('timeline');
+schedule.forEach(item=>{
+  timeline.appendChild(el(`
+    <div class="reveal relative" data-r="1">
+      <div class="absolute -left-[38px] top-1 w-4 h-4 rounded-full" style="background:var(--cyan); box-shadow:0 0 12px var(--cyan)"></div>
+      <div class="glass rounded-2xl p-5">
+        <div class="text-sm font-display font-semibold" style="color:var(--cyan)">${item.time}</div>
+        <div class="font-display font-semibold text-lg mt-1">${item.title}</div>
+        <div class="text-white/60 text-sm mt-1">${item.desc}</div>
+      </div>
+    </div>`));
+});
+
+// faq
+const faqList = document.getElementById('faq-list');
+faqs.forEach(f=>{
+  faqList.appendChild(el(`
+    <details class="faq-item glass rounded-2xl px-5 py-4">
+      <summary class="flex items-center justify-between font-medium">
+        <span>${f.q}</span>
+        <span class="chev transition-transform text-white/50">⌄</span>
+      </summary>
+      <p class="text-white/60 text-sm mt-3 leading-relaxed">${f.a}</p>
+    </details>`));
+});
+
+/* ================= COUNTDOWN ================= */
+const EVENT_DATE = new Date('2026-07-19T17:30:00');
+function tickCountdown(){
+  const now = new Date();
+  let diff = Math.max(0, EVENT_DATE - now);
+  const d = Math.floor(diff/86400000);
+  const h = Math.floor((diff%86400000)/3600000);
+  const m = Math.floor((diff%3600000)/60000);
+  const s = Math.floor((diff%60000)/1000);
+  document.querySelectorAll('[data-unit="d"]').forEach(n=>n.textContent=String(d).padStart(2,'0'));
+  document.querySelectorAll('[data-unit="h"]').forEach(n=>n.textContent=String(h).padStart(2,'0'));
+  document.querySelectorAll('[data-unit="m"]').forEach(n=>n.textContent=String(m).padStart(2,'0'));
+  document.querySelectorAll('[data-unit="s"]').forEach(n=>n.textContent=String(s).padStart(2,'0'));
+}
+tickCountdown(); setInterval(tickCountdown, 1000);
+
+/* ================= MODALS ================= */
+function openRegister(){ document.getElementById('register-modal').classList.remove('hidden'); document.getElementById('register-modal').classList.add('flex'); document.body.style.overflow='hidden'; }
+function closeRegister(){ document.getElementById('register-modal').classList.add('hidden'); document.getElementById('register-modal').classList.remove('flex'); document.body.style.overflow=''; }
+function closeThankYou(){ document.getElementById('thankyou-modal').classList.add('hidden'); document.getElementById('thankyou-modal').classList.remove('flex'); document.body.style.overflow=''; }
+function simulateSubmit(){
+  closeRegister();
+  const ty = document.getElementById('thankyou-modal');
+  ty.classList.remove('hidden'); ty.classList.add('flex');
+  fireConfetti();
+}
+function fireConfetti(){
+  const colors = ['#E63946','#00E5FF','#1D3557','#ffffff'];
+  confetti({particleCount:120, spread:90, origin:{y:0.6}, colors});
+  setTimeout(()=>confetti({particleCount:80, spread:120, origin:{y:0.4}, colors}), 300);
+}
+function shareLeverage(){
+  const shareData = { title:'LEVERAGE 2026', text:'Join me at Leverage 2026 — Eagles Praise Party, Sunday 19 July. Register now!', url:location.href };
+  if(navigator.share){ navigator.share(shareData).catch(()=>{}); }
+  else { navigator.clipboard.writeText(shareData.url); alert('Link copied! Share it with your friends.'); }
+}
+// replace with real WhatsApp community invite link
+document.getElementById('whatsapp-link').href = 'https://chat.whatsapp.com/YOUR_INVITE_CODE';
+
+/* close modals on backdrop click */
+[['register-modal',closeRegister],['thankyou-modal',closeThankYou]].forEach(([id,fn])=>{
+  document.getElementById(id).addEventListener('click', e=>{ if(e.target.id===id) fn(); });
+});
+
+/* ================= SCROLL REVEALS ================= */
+gsap.registerPlugin(ScrollTrigger);
+document.querySelectorAll('.reveal').forEach((elm)=>{
+  gsap.to(elm, {
+    opacity:1, y:0, duration:0.9, ease:'power3.out',
+    scrollTrigger:{ trigger:elm, start:'top 88%' }
+  });
+});
+
+/* ================= CURSOR ================= */
+const cursor = document.getElementById('cursor-dot');
+if(window.matchMedia('(pointer:fine)').matches){
+  window.addEventListener('mousemove', e=>{
+    cursor.style.left = e.clientX+'px'; cursor.style.top = e.clientY+'px';
+  });
+  document.querySelectorAll('a,button,.tilt-card').forEach(t=>{
+    t.addEventListener('mouseenter', ()=>{ cursor.style.width='26px'; cursor.style.height='26px'; });
+    t.addEventListener('mouseleave', ()=>{ cursor.style.width='10px'; cursor.style.height='10px'; });
+  });
+}
+
+/* magnetic buttons */
+document.querySelectorAll('.btn-magnetic').forEach(btn=>{
+  btn.addEventListener('mousemove', e=>{
+    const r = btn.getBoundingClientRect();
+    const x = e.clientX - r.left - r.width/2, y = e.clientY - r.top - r.height/2;
+    btn.style.transform = `translate(${x*0.18}px, ${y*0.3}px)`;
+  });
+  btn.addEventListener('mouseleave', ()=>{ btn.style.transform=''; });
+});
+
+/* ================= PARTICLE BACKGROUND ================= */
+const canvas = document.getElementById('bg-canvas');
+const ctx = canvas.getContext('2d');
+let W,H,particles=[];
+function resize(){ W=canvas.width=window.innerWidth; H=canvas.height=window.innerHeight; }
+resize(); window.addEventListener('resize', resize);
+const colors = ['#E63946','#00E5FF','#1D3557'];
+for(let i=0;i<70;i++){
+  particles.push({
+    x:Math.random()*W, y:Math.random()*H, r:Math.random()*1.8+0.4,
+    vx:(Math.random()-0.5)*0.15, vy:(Math.random()-0.5)*0.15,
+    c: colors[i%3], a: Math.random()*0.5+0.2
+  });
+}
+function loop(){
+  ctx.clearRect(0,0,W,H);
+  particles.forEach(p=>{
+    p.x+=p.vx; p.y+=p.vy;
+    if(p.x<0)p.x=W; if(p.x>W)p.x=0; if(p.y<0)p.y=H; if(p.y>H)p.y=0;
+    ctx.beginPath(); ctx.arc(p.x,p.y,p.r,0,Math.PI*2);
+    ctx.fillStyle=p.c; ctx.globalAlpha=p.a; ctx.fill();
+  });
+  ctx.globalAlpha=1;
+  requestAnimationFrame(loop);
+}
+loop();
+</script>
+</body>
+</html>
